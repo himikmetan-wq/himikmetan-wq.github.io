@@ -138,6 +138,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
       <button class="btn alt" id="mSound">🔊 Звук</button>
     </div>
     <div class="note">Дневная норма — как в нашем челлендже: не пропускай ни дня 💪</div>
+    <div id="adm" style="display:none;margin:14px 14px 0;padding:12px;border:3px dashed var(--ink);border-radius:16px;background:rgba(255,248,238,.7)">
+      <b>🛠 Для админа группы</b>
+      <button class="btn" id="admWidget" style="width:100%;margin-top:8px">📌 Поставить виджет в шапку</button>
+      <button class="btn alt" id="admAdd" style="width:100%;margin-top:8px">➕ Добавить игру в группу</button>
+      <div class="fine" id="admMsg" style="margin-top:8px"></div>
+    </div>
   </section>
 
   <!-- ===== НОВЫЙ ГЕРОЙ ===== -->
@@ -1036,6 +1042,34 @@ vk('VKWebAppGetUserInfo').then(function(u){
 }).catch(function(){ document.getElementById('hello').textContent = 'Выбирай бойца или создай своего 👇'; });
 
 // для отладки в консоли
+
+/* ---- админ-панель: открывается по ссылке vk.com/app54919297#admin ---- */
+(function(){
+  var GROUP_ID = 243107063, APP_URL = 'https://vk.com/app54919297';
+  if(!inVK || location.hash.indexOf('admin') < 0) return;
+  var box = document.getElementById('adm'), msg = document.getElementById('admMsg');
+  box.style.display = 'block';
+  function say(t){ msg.textContent = t; }
+  document.getElementById('admWidget').onclick = function(){
+    var code = 'return ' + JSON.stringify({
+      title: 'Кликай-Качай', title_url: APP_URL,
+      text: 'Игра-кликер для нашего челленджа. Создай героя и качайся вместе с группой!',
+      descr: 'Тапай, худей или набирай',
+      more: 'Играть', more_url: APP_URL
+    }) + ';';
+    say('Открываю предпросмотр…');
+    vk('VKWebAppShowCommunityWidgetPreviewBox', {group_id: GROUP_ID, type: 'text', code: code})
+      .then(function(r){ say('Предпросмотр показан. Подтверди установку в окне ВК.'); })
+      .catch(function(e){ say('Ошибка: ' + JSON.stringify(e && (e.error_data || e)).slice(0, 300)); });
+  };
+  document.getElementById('admAdd').onclick = function(){
+    say('Запрашиваю…');
+    vk('VKWebAppAddToCommunity', {})
+      .then(function(r){ say('Добавлено в сообщество ' + (r && r.group_id)); })
+      .catch(function(e){ say('Ошибка: ' + JSON.stringify(e && (e.error_data || e)).slice(0, 300)); });
+  };
+})();
+
 window.__kk = {M:function(){return M;}, HS:function(){return HS;}, PRESETS:PRESETS, look:look, nice:nice,
   reset:function(){ Object.keys(HS).forEach(function(id){ try{ localStorage.removeItem(HERO_PREFIX+id); }catch(e){} }); HS = {}; M = freshMeta(); saveMeta(); location.reload(); }};
 })();
