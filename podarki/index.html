@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0f1a17">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подарки на Новый год 2027</title>
+<meta name="claude:search" content="Новогодний список подарков: семьи или отдельные люди, люди в каждой семье и подарки с ценой, ссылкой на магазин и отметкой кто покупает. Галочка вычёркивает купленное, внизу сводка с суммами и бюджетом. Тёмная праздничная тема, похоже на трекер покупок или чек-лист.">
+<style>
+  :root{
+    --bg:#0f1a17; --card:#16251f; --card2:#1c2e27; --line:#2a4239;
+    --txt:#eef4f1; --mut:#8fa89e; --acc:#e8b34a; --red:#d9534f; --grn:#4caf7d; --blue:#5aa9e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);
+    background-image:radial-gradient(circle at 20% 0%,#1f3a30 0,transparent 50%),radial-gradient(circle at 90% 10%,#3a2a12 0,transparent 40%);
+    min-height:100vh;padding-bottom:40px}
+  .wrap{max-width:900px;margin:0 auto;padding:16px}
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  h1{font-size:24px;margin:0}
+  h1 span{color:var(--acc)}
+  .countdown{color:var(--mut);font-size:14px}
+  .countdown b{color:var(--acc)}
+  .sync{font-size:12px;color:var(--mut);margin-top:2px;text-align:right}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+  button,.btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 12px;
+    font-size:14px;cursor:pointer;white-space:nowrap}
+  button:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);color:#1a1205;border-color:var(--acc);font-weight:600}
+  button.ghost{background:transparent;border-color:transparent;color:var(--mut);padding:6px 8px}
+  button.ghost:hover{color:var(--red)}
+  input,select{background:#0c1512;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;min-width:0}
+  input:focus,select:focus{outline:none;border-color:var(--acc)}
+  label.chk{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:14px;cursor:pointer}
+  .family.solo{border-style:dashed}
+  .family{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .fam-head{display:flex;align-items:center;gap:8px;padding:12px;background:var(--card2);flex-wrap:wrap}
+  .fam-head .name{flex:1;font-size:17px;font-weight:700;background:transparent;border-color:transparent;min-width:120px}
+  .fam-head .name:hover{border-color:var(--line)}
+  .fam-sum{color:var(--mut);font-size:13px;white-space:nowrap}
+  .fam-sum b{color:var(--acc)}
+  .toggle{background:transparent;border:none;font-size:16px;padding:4px 6px;color:var(--mut)}
+  .fam-body{padding:10px 12px}
+  .member{border-left:3px solid var(--line);padding:4px 0 8px 10px;margin-bottom:10px}
+  .member.alldone{border-left-color:var(--grn)}
+  .mem-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .mem-head .name{flex:1;font-weight:600;background:transparent;border-color:transparent}
+  .mem-head .name:hover{border-color:var(--line)}
+  .mem-sum{color:var(--mut);font-size:13px;white-space:nowrap}
+  .gift{display:grid;grid-template-columns:28px 1fr 100px 1fr auto auto;gap:6px;align-items:center;padding:6px;border-radius:10px;margin-bottom:4px;background:#0c1512}
+  .gift.done{opacity:.55}
+  .gift.done .g-title,.gift.done .g-price{text-decoration:line-through;color:var(--mut)}
+  .gift.ordered:not(.done){box-shadow:inset 3px 0 0 var(--blue)}
+  .gift input[type=checkbox]{width:20px;height:20px;accent-color:var(--grn);cursor:pointer}
+  .g-price{text-align:right}
+  .linkcell{display:flex;gap:4px;min-width:0}
+  .linkcell input{flex:1}
+  .open{text-decoration:none;font-size:16px;padding:4px 6px;border-radius:8px;background:var(--card2);border:1px solid var(--line)}
+  .gift .extra{grid-column:2/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .gift .extra input{flex:1;min-width:140px}
+  .ord{font-size:12px;padding:5px 8px;border-radius:8px}
+  .ord.on{background:var(--blue);color:#06121d;border-color:var(--blue)}
+  .add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .add-row button{font-size:13px;padding:6px 10px}
+  .summary{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:16px;margin-top:20px}
+  .summary h2{margin:0 0 12px;font-size:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .kpi{background:var(--card2);border-radius:10px;padding:10px}
+  .kpi .l{color:var(--mut);font-size:12px}
+  .kpi .v{font-size:20px;font-weight:700;margin-top:2px}
+  .kpi .v.warn{color:var(--red)}
+  .kpi .v.ok{color:var(--grn)}
+  .bar{height:10px;background:#0c1512;border-radius:6px;overflow:hidden;margin:6px 0 14px}
+  .bar>div{height:100%;background:linear-gradient(90deg,var(--grn),var(--acc));transition:width .3s}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut);font-weight:500}
+  tfoot td{font-weight:700;color:var(--acc);border-bottom:none}
+  .budget{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;color:var(--mut);font-size:14px}
+  .budget input{width:130px}
+  .empty{color:var(--mut);text-align:center;padding:30px}
+  .hint{color:var(--mut);font-size:12px;margin-top:14px;line-height:1.5}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--acc);color:#1a1205;padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+  .hide{display:none!important}
+  .modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:520px;width:100%}
+  .modal p{margin:0 0 14px;white-space:pre-line}
+  .modal textarea{width:100%;height:180px;background:#0c1512;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px monospace;margin-bottom:12px}
+  .modal .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  @media (max-width:640px){
+    .gift{grid-template-columns:28px 1fr 90px auto}
+    .gift .linkcell{grid-column:2/4;grid-row:2}
+    .gift .who{grid-column:4;grid-row:2}
+    .gift .del{grid-column:4;grid-row:1}
+    .gift .extra{grid-column:2/-1;grid-row:3}
+    .gift .ordwrap{display:contents}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎄 Подарки на <span>2027</span></h1>
+    <div><div class="countdown" id="countdown"></div><div class="sync" id="sync"></div></div>
+  </header>
+
+  <div class="toolbar">
+    <button class="primary" onclick="addFamily()">+ Семья</button>
+    <button class="primary" onclick="addPerson()">+ Человек</button>
+    <input id="search" placeholder="🔍 Поиск…" oninput="render()" style="flex:1;min-width:130px">
+    <label class="chk"><input type="checkbox" id="hideDone" onchange="render()"> Скрыть купленное</label>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="summary">
+    <h2>💰 Сводка</h2>
+    <div class="budget">Общий бюджет: <input type="number" id="budget" min="0" step="100" placeholder="напр. 50000" oninput="setBudget(this.value)"> ₽</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar"><div id="bar" style="width:0"></div></div>
+    <table>
+      <thead><tr><th>Кому</th><th>Подарков</th><th>План, ₽</th><th>Куплено, ₽</th><th>Осталось, ₽</th></tr></thead>
+      <tbody id="famTable"></tbody>
+      <tfoot id="famFoot"></tfoot>
+    </table>
+    <div class="toolbar" style="margin-top:14px;margin-bottom:0">
+      <button onclick="copyText()">📋 Скопировать список текстом</button>
+      <button onclick="copyToBuy()">🛒 Что ещё купить</button>
+      <button onclick="exportJSON()">💾 Резервная копия</button>
+      <button onclick="importDlg()">📂 Восстановить</button>
+      <input type="file" id="imp" accept=".json,application/json" class="hide" onchange="importJSON(this)">
+      <button onclick="resetAll()" style="color:var(--red)">🗑 Очистить всё</button>
+    </div>
+    <div class="hint">
+      Семья — несколько человек внутри, «Человек» — отдельная карточка для одного (кум, коллега, тренер). Галочка = куплено/вручено (строка вычеркивается). Кнопка «📦 заказано» — для того, что заказал на WB/Озоне и ждёшь в пункте выдачи.<br>
+      Список общий: все, у кого есть ссылка, видят и правят одно и то же, изменения подтягиваются сами за пару секунд. «Резервная копия» — на всякий пожарный, чтобы сохранить слепок списка у себя.
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal hide" id="modal"><div class="box"><p id="mText"></p><textarea id="mArea" class="hide"></textarea><div class="btns" id="mBtns"></div></div></div>
+
+<script>
+const KEY='ny-gifts-shared-v1';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const BUYERS=['','Я','Жена','Вместе'];
+
+function demo(){
+  return {budget:0,families:[
+    {id:uid(),name:'Наша семья',collapsed:false,members:[
+      {id:uid(),name:'Жена',gifts:[{id:uid(),title:'',price:'',link:'',buyer:'',done:false,ordered:false,note:''}]},
+      {id:uid(),name:'Ребёнок 1',gifts:[]},
+      {id:uid(),name:'Ребёнок 2',gifts:[]},
+    ]},
+    {id:uid(),name:'Родители',collapsed:false,members:[
+      {id:uid(),name:'Мама',gifts:[]},
+      {id:uid(),name:'Папа',gifts:[]},
+    ]},
+  ]};
+}
+
+let state;
+const SB_URL='https://eqahyhujqbnbvdhgjmbz.supabase.co';
+const SB_KEY='sb_publishable_6VCLZQVP_JAiFRgoqkjsRQ_P7tKqsnr';
+const LIST_ID='ny2027';
+const H={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+let remoteTs=null, dirty=false, syncTimer=null, lastEdit=0, online=null;
+
+function load(){
+  try{ const s=localStorage.getItem(KEY); if(s){ state=JSON.parse(s); return; } }catch(e){}
+  state=demo();
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} dirty=true; lastEdit=Date.now(); setStatus('wait'); clearTimeout(syncTimer); syncTimer=setTimeout(push,700); }
+function setStatus(k){
+  const el=document.getElementById('sync'); if(!el) return;
+  const m={ok:['🟢','Всё сохранено, видно всем'],wait:['🟡','Сохраняю…'],off:['🔴','Нет связи — правки сохранятся, когда появится сеть'],load:['⚪','Загружаю…']}[k];
+  el.textContent=m[0]+' '+m[1]; el.dataset.k=k;
+}
+async function push(){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/gift_lists?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=representation'},
+      body:JSON.stringify({id:LIST_ID,data:state,updated_at:new Date().toISOString()})});
+    if(!r.ok) throw new Error(r.status);
+    const j=await r.json(); remoteTs=j[0]&&j[0].updated_at; dirty=false; setStatus('ok');
+  }catch(e){ setStatus('off'); clearTimeout(syncTimer); syncTimer=setTimeout(push,5000); }
+}
+async function pull(first){
+  if(dirty && !first) return;
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/gift_lists?id=eq.'+LIST_ID+'&select=data,updated_at',{headers:H,cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    const j=await r.json();
+    if(!j.length){ if(first){ push(); } return; }
+    if(j[0].updated_at===remoteTs){ if(!dirty) setStatus('ok'); return; }
+    const a=document.activeElement;
+    if(!first && a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.closest('#list,.summary') && Date.now()-lastEdit<15000) return;
+    if(dirty) return;
+    remoteTs=j[0].updated_at; state=j[0].data;
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+    render(); setStatus('ok');
+  }catch(e){ setStatus('off'); }
+}
+const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0};
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isUrl=s=>/^https?:\/\/\S+$/i.test((s||'').trim());
+
+function find(fid,mid,gid){
+  const f=state.families.find(x=>x.id===fid); if(!mid) return f;
+  const m=f.members.find(x=>x.id===mid); if(!gid) return m;
+  return m.gifts.find(x=>x.id===gid);
+}
+
+/* ---------- dialogs ---------- */
+function dlg(text,btns,area){
+  return new Promise(res=>{
+    const m=document.getElementById('modal'),a=document.getElementById('mArea');
+    document.getElementById('mText').textContent=text;
+    a.classList.toggle('hide',area===undefined); a.value=area||''; a.readOnly=false;
+    const bb=document.getElementById('mBtns'); bb.innerHTML='';
+    btns.forEach(([label,val,cls])=>{const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;
+      b.onclick=()=>{const v=typeof val==='function'?val(a.value):val; if(v===false)return; m.classList.add('hide'); res(v);};bb.appendChild(b);});
+    m.classList.remove('hide');
+  });
+}
+const ask=t=>dlg(t,[['Отмена','no'],['Да','yes','primary']]).then(v=>v==='yes');
+
+/* ---------- actions ---------- */
+function addFamily(){ state.families.push({id:uid(),name:'Новая семья',collapsed:false,members:[{id:uid(),name:'',gifts:[]}]}); save(); render(); focusLast('.family .fam-head .name'); }
+function addPerson(){ state.families.push({id:uid(),name:'',solo:true,collapsed:false,members:[{id:uid(),name:'',gifts:[{id:uid(),title:'',price:'',link:'',buyer:'',done:false,ordered:false,note:''}]}]}); save(); render(); focusLast('.family .fam-head .name'); }
+function setSoloName(fid,v){ const f=find(fid); f.name=v; f.members[0].name=v; save(); updateSums(); }
+async function delFamily(fid){ const f=find(fid); if(!await ask(f.solo?`Удалить «${f.name||'без имени'}» с подарками?`:`Удалить семью «${f.name}» со всеми подарками?`))return; state.families=state.families.filter(x=>x.id!==fid); save(); render(); }
+function toggleFamily(fid){ const f=find(fid); f.collapsed=!f.collapsed; save(); render(); }
+function moveFamily(fid,d){ const a=state.families,i=a.findIndex(x=>x.id===fid),j=i+d; if(j<0||j>=a.length)return; [a[i],a[j]]=[a[j],a[i]]; save(); render(); }
+function addMember(fid){ find(fid).members.push({id:uid(),name:'',gifts:[]}); save(); render(); focusLast(`[data-f="${fid}"] .mem-head .name`); }
+async function delMember(fid,mid){ const f=find(fid),m=find(fid,mid); if(m.gifts.length&&!await ask(`Удалить «${m.name||'без имени'}» и его подарки?`))return; f.members=f.members.filter(x=>x.id!==mid); save(); render(); }
+function addGift(fid,mid){ find(fid,mid).gifts.push({id:uid(),title:'',price:'',link:'',buyer:'',done:false,ordered:false,note:''}); save(); render(); focusLast(`[data-m="${mid}"] .g-title`); }
+function delGift(fid,mid,gid){ const m=find(fid,mid); m.gifts=m.gifts.filter(x=>x.id!==gid); save(); render(); }
+function setField(path,field,val,rerender){
+  const [f,m,g]=path.split('|'); const o=find(f,m||undefined,g||undefined); o[field]=val; save();
+  if(rerender) render(); else { updateSums(); }
+}
+function toggleOrdered(path){ const [f,m,g]=path.split('|'); const o=find(f,m,g); o.ordered=!o.ordered; save(); render(); }
+function setBudget(v){ state.budget=num(v); save(); updateSums(); }
+function focusLast(sel){ const els=document.querySelectorAll(sel); const el=els[els.length-1]; if(el){el.focus(); el.select&&el.select();} }
+
+/* ---------- calc ---------- */
+function calc(gifts){
+  let plan=0,spent=0,cnt=0,done=0,ordered=0;
+  gifts.forEach(g=>{const p=num(g.price);plan+=p;cnt++;if(g.done){done++;spent+=p}else if(g.ordered){ordered++}});
+  return {plan,spent,left:plan-spent,cnt,done,ordered};
+}
+const famGifts=f=>f.members.flatMap(m=>m.gifts);
+const allGifts=()=>state.families.flatMap(famGifts);
+
+/* ---------- render ---------- */
+function render(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const hide=document.getElementById('hideDone').checked;
+  const list=document.getElementById('list');
+  if(!state.families.length){ list.innerHTML='<div class="empty">Пусто. Жми «+ Семья» или «+ Человек» и погнали 🎁</div>'; updateSums(); return; }
+  list.innerHTML=state.families.map((f,fi)=>{
+    const s=calc(famGifts(f));
+    if(f.solo){
+      const m=f.members[0];
+      const gifts=m.gifts.filter(g=>!(hide&&g.done)&&(!q||`${f.name} ${g.title} ${g.note}`.toLowerCase().includes(q)));
+      if(q&&!gifts.length&&!f.name.toLowerCase().includes(q)) return '';
+      return `<div class="family solo" data-f="${f.id}">
+        <div class="fam-head" data-m="${m.id}">
+          <button class="toggle" onclick="toggleFamily('${f.id}')">${f.collapsed?'▶':'▼'}</button>
+          <span title="Отдельный человек">👤</span>
+          <input class="name" value="${esc(f.name)}" placeholder="Имя (напр. кум)" oninput="setSoloName('${f.id}',this.value)">
+          <span class="fam-sum" id="fs-${f.id}">${famSumHtml(s)}</span>
+          <button class="ghost" title="Выше" onclick="moveFamily('${f.id}',-1)" ${fi===0?'disabled':''}>↑</button>
+          <button class="ghost" title="Ниже" onclick="moveFamily('${f.id}',1)" ${fi===state.families.length-1?'disabled':''}>↓</button>
+          <button class="ghost" title="Удалить" onclick="delFamily('${f.id}')">🗑</button>
+        </div>
+        <div class="fam-body ${f.collapsed?'hide':''}" data-m="${m.id}">
+          ${gifts.map(g=>giftHtml(f,m,g)).join('')}
+          <div class="add-row"><button onclick="addGift('${f.id}','${m.id}')">+ подарок</button></div>
+        </div>
+      </div>`;
+    }
+    const members=f.members.map(m=>{
+      const gifts=m.gifts.filter(g=>{
+        if(hide&&g.done) return false;
+        if(q && !(`${f.name} ${m.name} ${g.title} ${g.note}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      if(q && !gifts.length && !`${f.name} ${m.name}`.toLowerCase().includes(q)) return '';
+      const ms=calc(m.gifts);
+      const alldone=ms.cnt&&ms.done===ms.cnt;
+      return `<div class="member ${alldone?'alldone':''}" data-m="${m.id}">
+        <div class="mem-head">
+          <input class="name" value="${esc(m.name)}" placeholder="Имя (напр. тёща)" oninput="setField('${f.id}|${m.id}','name',this.value)">
+          <span class="mem-sum" id="ms-${m.id}">${memSumHtml(ms)}</span>
+          <button class="ghost" title="Удалить человека" onclick="delMember('${f.id}','${m.id}')">✕</button>
+        </div>
+        ${gifts.map(g=>giftHtml(f,m,g)).join('')}
+        <div class="add-row"><button onclick="addGift('${f.id}','${m.id}')">+ подарок</button></div>
+      </div>`;
+    }).join('');
+    return `<div class="family" data-f="${f.id}">
+      <div class="fam-head">
+        <button class="toggle" onclick="toggleFamily('${f.id}')">${f.collapsed?'▶':'▼'}</button>
+        <span title="Семья">👨‍👩‍👧</span>
+        <input class="name" value="${esc(f.name)}" placeholder="Название семьи" oninput="setField('${f.id}','name',this.value)">
+        <span class="fam-sum" id="fs-${f.id}">${famSumHtml(s)}</span>
+        <button class="ghost" title="Выше" onclick="moveFamily('${f.id}',-1)" ${fi===0?'disabled':''}>↑</button>
+        <button class="ghost" title="Ниже" onclick="moveFamily('${f.id}',1)" ${fi===state.families.length-1?'disabled':''}>↓</button>
+        <button class="ghost" title="Удалить семью" onclick="delFamily('${f.id}')">🗑</button>
+      </div>
+      <div class="fam-body ${f.collapsed?'hide':''}">
+        ${members||'<div class="empty" style="padding:10px">Никого не нашлось</div>'}
+        <div class="add-row"><button onclick="addMember('${f.id}')">+ человек</button></div>
+      </div>
+    </div>`;
+  }).join('');
+  updateSums();
+}
+function giftHtml(f,m,g){
+  const p=`${f.id}|${m.id}|${g.id}`;
+  return `<div class="gift ${g.done?'done':''} ${g.ordered?'ordered':''}">
+    <input type="checkbox" ${g.done?'checked':''} title="Куплено / вручено" onchange="setField('${p}','done',this.checked,true)">
+    <input class="g-title" value="${esc(g.title)}" placeholder="Что дарим" oninput="setField('${p}','title',this.value)">
+    <input class="g-price" type="text" inputmode="decimal" value="${esc(g.price)}" placeholder="₽" oninput="setField('${p}','price',this.value)">
+    <div class="linkcell">
+      <input value="${esc(g.link)}" placeholder="Ссылка (WB, Ozon…)" onchange="setField('${p}','link',this.value.trim(),true)">
+      ${isUrl(g.link)?`<a class="open" href="${esc(g.link.trim())}" target="_blank" rel="noopener" title="Открыть">🔗</a>`:''}
+    </div>
+    <select class="who" title="Кто покупает" onchange="setField('${p}','buyer',this.value)">
+      ${BUYERS.map(b=>`<option value="${b}" ${g.buyer===b?'selected':''}>${b||'Кто?'}</option>`).join('')}
+    </select>
+    <button class="ghost del" title="Удалить подарок" onclick="delGift('${f.id}','${m.id}','${g.id}')">✕</button>
+    <div class="extra">
+      <button class="ord ${g.ordered?'on':''}" onclick="toggleOrdered('${p}')">📦 ${g.ordered?'заказано':'заказать'}</button>
+      <input value="${esc(g.note)}" placeholder="Заметка: размер, цвет, где забрать…" oninput="setField('${p}','note',this.value)">
+    </div>
+  </div>`;
+}
+const memSumHtml=s=>s.cnt?`${s.done}/${s.cnt} · ${rub(s.plan)}`:'нет подарков';
+const famSumHtml=s=>`${s.done}/${s.cnt} ✓ · <b>${rub(s.plan)}</b>`;
+
+function updateSums(){
+  state.families.forEach(f=>{
+    const el=document.getElementById('fs-'+f.id); if(el) el.innerHTML=famSumHtml(calc(famGifts(f)));
+    f.members.forEach(m=>{const e=document.getElementById('ms-'+m.id); if(e) e.textContent=memSumHtml(calc(m.gifts));});
+  });
+  const t=calc(allGifts());
+  const people=state.families.reduce((a,f)=>a+f.members.length,0);
+  const noGift=state.families.reduce((a,f)=>a+f.members.filter(m=>!m.gifts.length).length,0);
+  const b=state.budget||0;
+  const bi=document.getElementById('budget'); if(document.activeElement!==bi) bi.value=b||'';
+  const kp=[
+    ['Всего по плану',rub(t.plan)],
+    ['Уже потрачено',rub(t.spent),'ok'],
+    ['Ещё потратить',rub(t.left)],
+    ['Куплено',`${t.done} из ${t.cnt}`],
+    ['Ждёт в ПВЗ 📦',t.ordered],
+    ['Людей без подарка',noGift,noGift?'warn':'ok'],
+  ];
+  if(b){ const r=b-t.plan; kp.splice(1,0,[r>=0?'Запас бюджета':'Перебор бюджета',rub(Math.abs(r)),r>=0?'ok':'warn']); }
+  document.getElementById('kpis').innerHTML=kp.map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v ${c||''}">${v}</div></div>`).join('');
+  document.getElementById('bar').style.width=(t.cnt?t.done/t.cnt*100:0)+'%';
+  document.getElementById('famTable').innerHTML=state.families.map(f=>{const s=calc(famGifts(f));
+    return `<tr><td>${f.solo?'👤 ':''}${esc(f.name)||'—'}</td><td>${s.done}/${s.cnt}</td><td>${rub(s.plan)}</td><td>${rub(s.spent)}</td><td>${rub(s.left)}</td></tr>`}).join('');
+  document.getElementById('famFoot').innerHTML=`<tr><td>Итого (${people} чел.)</td><td>${t.done}/${t.cnt}</td><td>${rub(t.plan)}</td><td>${rub(t.spent)}</td><td>${rub(t.left)}</td></tr>`;
+}
+
+function countdown(){
+  const now=new Date(), ny=new Date(now.getFullYear()+(now.getMonth()===0&&now.getDate()<8?0:1),0,1);
+  const d=Math.ceil((ny-now)/864e5);
+  document.getElementById('countdown').innerHTML=d>0?`До Нового года: <b>${d}</b> ${plural(d,'день','дня','дней')}`:'С Новым годом! 🥂';
+}
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1===1)return a;return c};
+
+/* ---------- export ---------- */
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+async function copy(txt){ try{ await navigator.clipboard.writeText(txt); toast('Скопировано ✔'); }catch(e){ dlg('Буфер не дался — выдели и скопируй вручную:',[['Закрыть',1,'primary']],txt); } }
+function textList(onlyLeft){
+  let out=onlyLeft?'🛒 ЕЩЁ КУПИТЬ:\n':'🎄 ПОДАРКИ НА НОВЫЙ ГОД\n';
+  state.families.forEach(f=>{
+    const lines=[];
+    f.members.forEach(m=>m.gifts.forEach(g=>{
+      if(onlyLeft&&g.done) return;
+      lines.push(`  ${g.done?'✅':g.ordered?'📦':'⬜'} ${m.name||'?'}: ${g.title||'(не придумано)'}${num(g.price)?' — '+rub(num(g.price)):''}${g.buyer?' ['+g.buyer+']':''}${g.link?'\n     '+g.link:''}`);
+    }));
+    if(lines.length) out+=`\n${f.solo?'👤 ':''}${f.name}\n`+lines.join('\n')+'\n';
+  });
+  const t=calc(allGifts());
+  out+=onlyLeft?`\nОсталось потратить: ${rub(t.left)}`:`\nИтого: ${rub(t.plan)} · потрачено ${rub(t.spent)} · куплено ${t.done}/${t.cnt}`;
+  return out;
+}
+const copyText=()=>copy(textList(false));
+const copyToBuy=()=>copy(textList(true));
+function exportJSON(){
+  const txt=JSON.stringify(state);
+  try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
+    a.download='podarki-'+new Date().toLocaleDateString('ru-RU')+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){}
+  dlg('Слепок всего списка. Скопируй и сохрани куда-нибудь — если кто-то накосячит, через «Восстановить» вернёшь как было.',
+    [['Копировать',()=>{copy(txt);return 1},'primary'],['Закрыть',1]],txt);
+}
+function applyImport(raw){
+  try{ const d=JSON.parse(raw); if(!Array.isArray(d.families)) throw 0; state=d; save(); render(); toast('Загружено ✔'); return 1; }
+  catch(e){ toast('Это не тот код, шеф'); return false; }
+}
+function importDlg(){
+  dlg('Вставь код резервной копии (или выбери .json-файл). Общий список заменится у всех.',
+    [['Файл…',()=>{document.getElementById('imp').click();return 1}],['Отмена',1],['Загрузить',v=>applyImport(v),'primary']],'');
+}
+function importJSON(inp){
+  const file=inp.files[0]; if(!file)return;
+  const r=new FileReader(); r.onload=()=>{ applyImport(r.result); inp.value=''; }; r.readAsText(file);
+}
+async function resetAll(){ if(!await ask('Точно снести весь список?'))return; state={budget:0,families:[]}; save(); render(); }
+
+load(); countdown(); render(); setStatus('load'); pull(true); setInterval(()=>pull(false),4000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) pull(false); });
+</script>
+</body>
+</html>
